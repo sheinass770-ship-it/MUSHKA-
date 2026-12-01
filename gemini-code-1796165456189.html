@@ -1,0 +1,2585 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מבצע כיתתי — כיתה ח׳</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@300;400;500;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f6f4fc;
+      --surface: #ffffff;
+      --surface-soft: #f0ecf9;
+      --primary: #5b3df5;
+      --primary-dark: #4125cf;
+      --primary-light: #ede9fe;
+      --accent: #0ea5e9;
+      --gold: #d97706;
+      --gold-bg: #fef3c7;
+      --success: #059669;
+      --success-bg: #d1fae5;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --text: #18181b;
+      --muted: #52525b;
+      --border: #e4e1f0;
+      --shadow: 0 10px 30px rgba(36, 22, 107, 0.08);
+      --radius: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Heebo', sans-serif;
+      background: linear-gradient(160deg, #f5f2fd 0%, #eef6ff 55%, #faf7ff 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 18px 16px 64px;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #4328d6 0%, #6d4aff 55%, #0284c7 100%);
+      color: #fff;
+      border-radius: 24px;
+      padding: 20px 22px;
+      box-shadow: 0 14px 34px rgba(67, 40, 214, 0.22);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      user-select: none;
+    }
+
+    .crown-btn {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.18);
+      backdrop-filter: blur(8px);
+      display: grid;
+      place-items: center;
+      font-size: 26px;
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      transition: transform 0.15s ease;
+    }
+
+    .crown-btn:active {
+      transform: scale(0.95);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.45rem;
+      font-weight: 900;
+      letter-spacing: -0.3px;
+    }
+
+    .brand .sub {
+      font-size: 0.92rem;
+      opacity: 0.92;
+      margin-top: 2px;
+    }
+
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .dot.syncing {
+      background: #facc15;
+    }
+
+    .dot.offline {
+      background: #fb7185;
+    }
+
+    .announcement {
+      background: linear-gradient(90deg, #fffbeb 0%, #fef3c7 100%);
+      border: 1px solid #fcd34d;
+      color: #78350f;
+      border-radius: 16px;
+      padding: 12px 18px;
+      margin-bottom: 18px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.08);
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .card-title {
+      margin: 0 0 14px;
+      font-size: 1.15rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 16px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 11px 13px;
+      border: 1.5px solid #d8d4e8;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.96rem;
+      background: #fcfbff;
+      color: var(--text);
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(91, 61, 245, 0.14);
+      background: #fff;
+    }
+
+    button, .btn-link {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+      padding: 10px 16px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: transform 0.12s ease, opacity 0.15s ease, background 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      text-decoration: none;
+    }
+
+    button:active, .btn-link:active {
+      transform: scale(0.98);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+    }
+
+    .btn-soft {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+    }
+
+    .btn-ghost {
+      background: rgba(255, 255, 255, 0.2);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 0.84rem;
+      border-radius: 9px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      color: var(--muted);
+      border: 1.5px solid var(--border);
+      padding: 10px 15px;
+      border-radius: 14px;
+      font-weight: 800;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 6px 18px rgba(91, 61, 245, 0.25);
+    }
+
+    .stat-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 15px;
+    }
+
+    .stat-box .k {
+      font-size: 0.84rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .stat-box .v {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-top: 2px;
+    }
+
+    .stat-box.gold {
+      background: var(--gold-bg);
+      border-color: #fcd34d;
+    }
+
+    .stat-box.gold .v {
+      color: #92400e;
+    }
+
+    .leader-card {
+      background: linear-gradient(145deg, #ffffff, #f5f1ff);
+      border: 1.5px solid #ddd6fe;
+      border-radius: 16px;
+      padding: 14px;
+      position: relative;
+    }
+
+    .leader-card.rank-1 {
+      background: linear-gradient(145deg, #fffbeb, #fef3c7);
+      border-color: #f59e0b;
+    }
+
+    .rank-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      font-weight: 900;
+      font-size: 0.9rem;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .rank-1 .rank-badge {
+      background: #f59e0b;
+      color: #fff;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 13px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 10px;
+      background: #fcfbff;
+      transition: all 0.15s ease;
+      flex-wrap: wrap;
+    }
+
+    .task-item.done {
+      background: #ecfdf5;
+      border-color: #6ee7b7;
+    }
+
+    .task-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .task-left input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      accent-color: var(--success);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .pts-chip {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+
+    .pts-chip.bonus {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .pts-chip.weekly {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .prize-card, .quiz-card {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      background: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .bonus-media-card {
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      background: #fcfbff;
+    }
+
+    .bonus-media-card iframe,
+    .bonus-media-card video,
+    .bonus-media-card img {
+      width: 100%;
+      border-radius: 12px;
+      margin-top: 10px;
+      max-height: 360px;
+      object-fit: cover;
+    }
+
+    .bonus-media-card iframe {
+      height: 280px;
+    }
+
+    .progress-wrap {
+      background: #e9e5f7;
+      height: 12px;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      border-radius: 999px;
+      transition: width 0.35s ease;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.92rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: right;
+    }
+
+    th {
+      background: var(--surface-soft);
+      font-weight: 800;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    .alert {
+      padding: 12px 15px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-top: 12px;
+    }
+
+    .alert.ok {
+      background: var(--success-bg);
+      color: #065f46;
+      border: 1px solid #6ee7b7;
+    }
+
+    .alert.err {
+      background: var(--danger-bg);
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .muted {
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .question-box {
+      background: #fcfbff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .option-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 6px 0;
+      font-weight: 600;
+    }
+
+    .option-row input[type="radio"] {
+      width: auto;
+      margin: 0;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 10, 40, 0.55);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .modal-card {
+      background: #fff;
+      border-radius: 20px;
+      max-width: 440px;
+      width: 100%;
+      padding: 22px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    }
+
+    @media (max-width: 600px) {
+      .brand h1 {
+        font-size: 1.2rem;
+      }
+      .task-item {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- כותרת עליונה -->
+    <header class="topbar">
+      <div class="brand">
+        <div id="crownTrigger" class="crown-btn" title="מבצע כיתה ח׳">👑</div>
+        <div>
+          <h1 id="campaignTitle">מבצע כיתתי — כיתה ח׳</h1>
+          <div class="sub" id="hebrewTodayLabel">טוען תאריך עברי...</div>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="pill">
+          <span id="syncDot" class="dot"></span>
+          <span id="syncText">מחובר</span>
+        </div>
+        <button id="logoutBtn" class="btn-ghost btn-sm hidden" onclick="logoutCurrentUser()">יציאה</button>
+      </div>
+    </header>
+
+    <!-- הודעת מבצע מורה -->
+    <div id="announcementBox" class="announcement hidden">
+      <span>📣</span>
+      <span id="announcementText"></span>
+    </div>
+
+    <!-- לוח ארבע המובילות תמידי -->
+    <section id="leaderboardSection" class="card">
+      <div class="card-title">
+        <span>🏆 ארבע המובילות במבצע</span>
+        <span class="muted">לפי סה״כ נקודות השתתפות במבצע</span>
+      </div>
+      <div id="topFourGrid" class="grid-4"></div>
+    </section>
+
+    <!-- מסך כניסת תלמידות -->
+    <section id="studentLoginCard" class="card">
+      <div class="card-title">
+        <span>🔐 כניסה לאזור האישי של התלמידה</span>
+      </div>
+      <p class="muted" style="margin-top:0">
+        בחרי את שמך והזיני את הסיסמה האישית הקבועה שקיבלת. אין פרסום של סיסמאות בחוץ.
+      </p>
+      <form id="studentLoginForm" class="grid-2" onsubmit="handleStudentLogin(event)">
+        <div>
+          <label for="loginStudentSelect">בחירת שם תלמידה</label>
+          <select id="loginStudentSelect" required></select>
+        </div>
+        <div>
+          <label for="loginStudentPin">סיסמה אישית קבועה</label>
+          <input id="loginStudentPin" type="password" placeholder="הזיני סיסמה אישית" required />
+        </div>
+        <div class="row-actions" style="grid-column: 1 / -1;">
+          <button type="submit" class="btn-primary">כניסה למבצע</button>
+        </div>
+      </form>
+      <div id="studentLoginMsg"></div>
+    </section>
+
+    <!-- אזור אישי לתלמידה -->
+    <section id="studentDashboard" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>שלום, <span id="studentWelcomeName"></span>!</span>
+          <span class="pill" style="background: var(--primary-light); color: var(--primary-dark); border-color: transparent;" id="studentRankBadge"></span>
+        </div>
+
+        <div class="grid-4">
+          <div class="stat-box gold">
+            <div class="k">נקודות זמינות למימוש פרסים</div>
+            <div class="v" id="statRedeemable">0</div>
+            <div class="muted">מתאפסות רק בעת קניית פרס</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">סה״כ נקודות במבצע</div>
+            <div class="v" id="statTotal">0</div>
+            <div class="muted">נשמרות תמיד עד סוף המבצע</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">ממוצע כיתתי (סה״כ)</div>
+            <div class="v" id="statClassAvg">0</div>
+            <div class="muted" id="statDiffAvg"></div>
+          </div>
+          <div class="stat-box">
+            <div class="k">היחס שלך לשאר הכיתה</div>
+            <div class="v" id="statSharePct">0%</div>
+            <div class="muted" id="statGapToTop"></div>
+          </div>
+        </div>
+
+        <div style="margin-top: 16px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.88rem; font-weight:700;">
+            <span>התקדמות ביחס למובילה בכיתה</span>
+            <span id="progressBarLabel">0%</span>
+          </div>
+          <div class="progress-wrap">
+            <div id="progressBarFill" class="progress-bar" style="width: 0%;"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- לשוניות תלמידה -->
+      <div class="tabs">
+        <button class="tab-btn active" data-stab="tasks" onclick="switchStudentTab('tasks')">✅ דיווח משימות</button>
+        <button class="tab-btn" data-stab="quizzes" onclick="switchStudentTab('quizzes')">🧠 חידונים</button>
+        <button class="tab-btn" data-stab="prizes" onclick="switchStudentTab('prizes')">🎁 חנות פרסים</button>
+        <button class="tab-btn" data-stab="history" onclick="switchStudentTab('history')">📜 ההיסטוריה שלי</button>
+        <button id="bonusTabBtn" class="tab-btn hidden" data-stab="bonus" onclick="switchStudentTab('bonus')">✨ בונוסים ושיחות הרבי</button>
+      </div>
+
+      <!-- לשונית משימות -->
+      <div id="stab-tasks" class="card">
+        <div class="card-title">
+          <span>דיווח משימות</span>
+          <span class="muted">דיווח יומי אפשרי עד יומיים אחורה בלבד</span>
+        </div>
+
+        <div class="grid-2" style="margin-bottom: 16px;">
+          <div>
+            <label for="reportDaySelect">בחירת יום לדיווח יומי (תאריך עברי)</label>
+            <select id="reportDaySelect" onchange="renderStudentTasks()"></select>
+          </div>
+          <div>
+            <label for="reportWeekSelect">שבוע לדיווח משימות שבועיות</label>
+            <select id="reportWeekSelect" onchange="renderStudentTasks()"></select>
+          </div>
+        </div>
+
+        <h3 style="margin: 14px 0 8px; font-size: 1rem;">📅 משימות יומיות</h3>
+        <div id="dailyTasksContainer"></div>
+
+        <h3 style="margin: 18px 0 8px; font-size: 1rem;">🗓️ משימות שבועיות</h3>
+        <div id="weeklyTasksContainer"></div>
+
+        <h3 style="margin: 18px 0 8px; font-size: 1rem;">🌟 משימות בונוס מיוחדות</h3>
+        <div id="specialBonusTasksContainer"></div>
+      </div>
+
+      <!-- לשונית חידונים -->
+      <div id="stab-quizzes" class="card hidden">
+        <div class="card-title">
+          <span>🧠 חידוני המבצע</span>
+          <span class="muted">תשובות נכונות מוסיפות נקודות</span>
+        </div>
+        <div id="studentQuizzesContainer"></div>
+      </div>
+
+      <!-- לשונית חנות פרסים -->
+      <div id="stab-prizes" class="card hidden">
+        <div class="card-title">
+          <span>🎁 חנות הפרסים</span>
+          <span class="muted">יתרה למימוש כעת: <strong id="shopBalanceDisplay">0</strong> נקודות</span>
+        </div>
+        <p class="muted" style="margin-top:0">
+          אין חובה לקנות מיד — הנקודות נשמרות ומצטברות לפרס גדול יותר. בעת רכישה, יתרת המימוש יורדת לפי מחיר הפרס, ו<strong>סה״כ הנקודות במבצע נשאר שמור תמיד</strong>.
+        </p>
+        <div id="prizesGrid" class="grid-2"></div>
+        <div id="prizeMsg"></div>
+      </div>
+
+      <!-- לשונית היסטוריה -->
+      <div id="stab-history" class="card hidden">
+        <div class="card-title"><span>📜 ההיסטוריה האישית שלי</span></div>
+        <h3 style="font-size:1rem; margin: 6px 0 10px;">פרסים שמימשתי</h3>
+        <div id="myPurchasesBox"></div>
+        <h3 style="font-size:1rem; margin: 18px 0 10px;">נקודות ידניות / בונוסים מהמורה</h3>
+        <div id="myManualPtsBox"></div>
+        <h3 style="font-size:1rem; margin: 18px 0 10px;">דיווחי משימות אחרונים</h3>
+        <div id="myReportsBox"></div>
+      </div>
+
+      <!-- לשונית בונוסים נשלטת מהמורה -->
+      <div id="stab-bonus" class="card hidden">
+        <div class="card-title"><span>✨ בונוסים, סרטונים ושיחות של הרבי</span></div>
+        <div id="bonusContentGrid" class="grid-2"></div>
+      </div>
+    </section>
+
+    <!-- לוח בקרה למורה -->
+    <section id="teacherDashboard" class="hidden">
+      <div class="card">
+        <div class="card-title">
+          <span>👩‍🏫 לוח בקרה למורה — מעקב וניהול המבצע</span>
+          <div class="row-actions">
+            <button class="btn-soft btn-sm" onclick="exportClassCsv()">📥 ייצוא דוח CSV</button>
+          </div>
+        </div>
+
+        <div class="grid-4" style="margin-bottom: 16px;">
+          <div class="stat-box">
+            <div class="k">מספר תלמידות רשומות</div>
+            <div class="v" id="tStatStudents">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">סה״כ נקודות כיתתיות במבצע</div>
+            <div class="v" id="tStatTotalPts">0</div>
+          </div>
+          <div class="stat-box gold">
+            <div class="k">ממתינים לחלוקת פרסים</div>
+            <div class="v" id="tStatPendingPrizes">0</div>
+          </div>
+          <div class="stat-box">
+            <div class="k">חידונים פעילים</div>
+            <div class="v" id="tStatQuizzes">0</div>
+          </div>
+        </div>
+
+        <div class="tabs">
+          <button class="tab-btn active" data-ttab="overview" onclick="switchTeacherTab('overview')">📊 טבלת תלמידות ונקודות</button>
+          <button class="tab-btn" data-ttab="deliveries" onclick="switchTeacherTab('deliveries')">📦 חלוקת פרסים (<span id="pendingTabBadge">0</span>)</button>
+          <button class="tab-btn" data-ttab="students" onclick="switchTeacherTab('students')">👧 ניהול תלמידות</button>
+          <button class="tab-btn" data-ttab="tasks" onclick="switchTeacherTab('tasks')">✅ משימות</button>
+          <button class="tab-btn" data-ttab="quizzes" onclick="switchTeacherTab('quizzes')">🧠 חידונים</button>
+          <button class="tab-btn" data-ttab="prizes" onclick="switchTeacherTab('prizes')">🎁 חנות פרסים</button>
+          <button class="tab-btn" data-ttab="bonusTab" onclick="switchTeacherTab('bonusTab')">✨ בונוסים ושיחות הרבי</button>
+          <button class="tab-btn" data-ttab="settings" onclick="switchTeacherTab('settings')">⚙️ הגדרות</button>
+        </div>
+
+        <!-- טאב 1: טבלת תלמידות, שינוי/הוספת נקודות ופירוט -->
+        <div id="ttab-overview">
+          <div class="card" style="background:#fcfbff; margin-bottom:16px;">
+            <div class="card-title" style="margin-bottom:10px;">
+              <span>⚡ הוספה או שינוי נקודות ידני לתלמידה</span>
+            </div>
+            <form class="grid-3" onsubmit="applyManualPoints(event)">
+              <div>
+                <label for="manualStudentSelect">בחירת תלמידה</label>
+                <select id="manualStudentSelect" required></select>
+              </div>
+              <div>
+                <label for="manualPointsDelta">כמות נקודות להוספה (או מספר שלילי להפחתה, למשל 5 או -3)</label>
+                <input id="manualPointsDelta" type="number" step="1" required placeholder="למשל: 10" />
+              </div>
+              <div>
+                <label for="manualPointsReason">סיבה / הערה קצרה</label>
+                <input id="manualPointsReason" type="text" placeholder="למשל: יוזמה מיוחדת / בונוס" />
+              </div>
+              <div style="grid-column: 1 / -1;">
+                <button type="submit" class="btn-primary">עדכון נקודות לתלמידה</button>
+              </div>
+            </form>
+            <div id="manualPointsMsg"></div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>דירוג</th>
+                  <th>שם תלמידה</th>
+                  <th>יתרה למימוש</th>
+                  <th>סה״כ במבצע</th>
+                  <th>פרסים ממתינים</th>
+                  <th>פעולה</th>
+                </tr>
+              </thead>
+              <tbody id="teacherStudentsTableBody"></tbody>
+            </table>
+          </div>
+
+          <div id="teacherStudentDetailCard" class="card hidden" style="margin-top: 18px; background: #fcfbff;">
+            <div class="card-title">
+              <span>פירוט מלא: <span id="detailStudentName"></span></span>
+              <button class="btn-soft btn-sm" onclick="closeStudentDetail()">סגירה</button>
+            </div>
+            <div id="teacherStudentDetailBody"></div>
+          </div>
+        </div>
+
+        <!-- טאב 2: חלוקת פרסים למורה -->
+        <div id="ttab-deliveries" class="hidden">
+          <div class="card-title">
+            <span>📦 רשימת פרסים הממתינים לחלוקה בכיתה</span>
+            <span class="muted">כשמסמנים "נמסר / ניתן" — הפריט מוסר מרשימת החלוקה</span>
+          </div>
+          <div id="teacherPendingDeliveriesList"></div>
+        </div>
+
+        <!-- טאב 3: ניהול תלמידות -->
+        <div id="ttab-students" class="hidden">
+          <form class="grid-2" onsubmit="addOrUpdateStudent(event)" style="margin-bottom: 16px;">
+            <div>
+              <label for="newStudentName">שם התלמידה</label>
+              <input id="newStudentName" type="text" placeholder="למשל: שירה כהן" required />
+            </div>
+            <div>
+              <label for="newStudentPin">סיסמה אישית קבועה</label>
+              <input id="newStudentPin" type="text" placeholder="למשל: 4821" required />
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <button type="submit" class="btn-primary">➕ הוספת תלמידה</button>
+            </div>
+          </form>
+          <div id="teacherStudentsList"></div>
+        </div>
+
+        <!-- טאב 4: משימות (כולל עריכת ניקוד) -->
+        <div id="ttab-tasks" class="hidden">
+          <form class="grid-2" onsubmit="addTaskItem(event)" style="margin-bottom: 16px;">
+            <div>
+              <label for="newTaskTitle">שם / תיאור המשימה</label>
+              <input id="newTaskTitle" type="text" placeholder="למשל: תפילה בכוונה / חזרה שבועית" required />
+            </div>
+            <div>
+              <label for="newTaskType">סוג משימה</label>
+              <select id="newTaskType">
+                <option value="daily">יומית</option>
+                <option value="weekly">שבועית</option>
+                <option value="bonus">בונוס מיוחדת</option>
+              </select>
+            </div>
+            <div>
+              <label for="newTaskPoints">ניקוד למשימה</label>
+              <input id="newTaskPoints" type="number" min="1" value="5" required />
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button type="submit" class="btn-primary" style="width:100%;">➕ הוספת משימה</button>
+            </div>
+          </form>
+          <div id="teacherTasksList"></div>
+        </div>
+
+        <!-- טאב 5: חידונים -->
+        <div id="ttab-quizzes" class="hidden">
+          <div class="card" style="background:#fcfbff; margin-bottom:16px;">
+            <div class="card-title" style="margin-bottom:10px;"><span>יצירת חידון חדש</span></div>
+            <form onsubmit="createQuiz(event)">
+              <div class="grid-3" style="margin-bottom:12px;">
+                <div>
+                  <label for="newQuizTitle">שם החידון</label>
+                  <input id="newQuizTitle" type="text" placeholder="למשל: חידון פרשת השבוע / י״ט כסלו" required />
+                </div>
+                <div>
+                  <label for="newQuizPointsPerQ">נקודות לכל תשובה נכונה</label>
+                  <input id="newQuizPointsPerQ" type="number" min="1" value="5" required />
+                </div>
+                <div>
+                  <label for="newQuizAllowRetry">אפשרות למענה</label>
+                  <select id="newQuizAllowRetry">
+                    <option value="once">פעם אחת לכל תלמידה (מומלץ)</option>
+                    <option value="retry">אפשרות לענות שוב (מעדכן ציון)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div id="quizBuilderQuestions"></div>
+
+              <div class="row-actions" style="margin-top:10px;">
+                <button type="button" class="btn-soft btn-sm" onclick="addBuilderQuestionRow()">➕ הוספת שאלה לחידון</button>
+                <button type="submit" class="btn-primary">💾 שמירת החידון</button>
+              </div>
+            </form>
+          </div>
+
+          <div id="teacherQuizzesList"></div>
+        </div>
+
+        <!-- טאב 6: פרסים -->
+        <div id="ttab-prizes" class="hidden">
+          <form class="grid-2" onsubmit="addPrizeItem(event)" style="margin-bottom: 16px;">
+            <div>
+              <label for="newPrizeName">שם הפרס</label>
+              <input id="newPrizeName" type="text" placeholder="למשל: פחית / שוקולד" required />
+            </div>
+            <div>
+              <label for="newPrizeCost">עלות בנקודות (מימוש)</label>
+              <input id="newPrizeCost" type="number" min="1" value="10" required />
+            </div>
+            <div>
+              <label for="newPrizeDesc">תיאור קצר (אופציונלי)</label>
+              <input id="newPrizeDesc" type="text" placeholder="פרטים נוספים על הפרס" />
+            </div>
+            <div style="display:flex; align-items:flex-end;">
+              <button type="submit" class="btn-primary" style="width:100%;">➕ הוספת פרס לחנות</button>
+            </div>
+          </form>
+          <div id="teacherPrizesList"></div>
+        </div>
+
+        <!-- טאב 7: לשונית בונוסים והרבי (כולל PDF ותמונות) -->
+        <div id="ttab-bonusTab" class="hidden">
+          <div class="card" style="background:#fcfbff; margin-bottom:16px;">
+            <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:10px;">
+              <div>
+                <strong>הצגה / הסתרה של לשונית "בונוסים ושיחות הרבי" לתלמידות</strong>
+                <div class="muted">כאשר מוסתר — התלמידות לא רואות את הלשונית כלל.</div>
+              </div>
+              <button id="toggleBonusTabBtn" class="btn-soft" onclick="toggleBonusTabVisibility()">החלף מצב</button>
+            </div>
+          </div>
+
+          <form class="grid-2" onsubmit="addBonusMediaItem(event)" style="margin-bottom: 16px;">
+            <div>
+              <label for="bonusItemType">סוג פריט</label>
+              <select id="bonusItemType" onchange="toggleBonusFileInputs()">
+                <option value="video">סרטון / שיחה של הרבי (קישור YouTube או וידאו)</option>
+                <option value="image">תמונה (העלאת קובץ תמונה או קישור)</option>
+                <option value="pdf">קובץ PDF (שיחה / דף לימוד / חוברת)</option>
+                <option value="note">דבר תורה / מסר טקסטואלי</option>
+              </select>
+            </div>
+            <div>
+              <label for="bonusItemTitle">כותרת</label>
+              <input id="bonusItemTitle" type="text" placeholder="למשל: שיחה של הרבי / דף בונוס" required />
+            </div>
+            <div>
+              <label for="bonusItemUrl">קישור (URL — אופציונלי אם מעלים קובץ)</label>
+              <input id="bonusItemUrl" type="url" placeholder="https://..." />
+            </div>
+            <div id="bonusFileUploadWrap">
+              <label for="bonusItemFile">העלאת קובץ תמונה או PDF מהמכשיר</label>
+              <input id="bonusItemFile" type="file" accept="image/*,application/pdf" />
+              <div class="muted" style="margin-top:4px;">טיפ: קבצים קטנים/בינוניים נשמרים בענן; לקבצים כבדים מומלץ גם לצרף קישור.</div>
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <label for="bonusItemText">תוכן / הסבר לתלמידות</label>
+              <input id="bonusItemText" type="text" placeholder="תיאור קצר או הערה" />
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <button type="submit" class="btn-primary">➕ הוספה ללשונית הבונוסים</button>
+            </div>
+          </form>
+          <div id="bonusUploadMsg"></div>
+          <div id="teacherBonusItemsList"></div>
+        </div>
+
+        <!-- טאב 8: הגדרות מבצע -->
+        <div id="ttab-settings" class="hidden">
+          <form class="grid-2" onsubmit="saveCampaignSettings(event)">
+            <div>
+              <label for="cfgCampaignTitle">שם המבצע</label>
+              <input id="cfgCampaignTitle" type="text" required />
+            </div>
+            <div>
+              <label for="cfgTeacherPin">סיסמת כניסה למורה</label>
+              <input id="cfgTeacherPin" type="text" required />
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <label for="cfgAnnouncement">הודעה מיוחדת בראש האתר (אפשר להשאיר ריק כדי להסתיר)</label>
+              <input id="cfgAnnouncement" type="text" placeholder="למשל: מבצע מיוחד לסוף השבוע!" />
+            </div>
+            <div style="grid-column: 1 / -1;">
+              <button type="submit" class="btn-success">💾 שמירת הגדרות המבצע</button>
+            </div>
+          </form>
+          <div id="settingsMsg"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- מודאל כניסת מורה נסתר -->
+  <div id="teacherAuthModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <h3 style="margin:0 0 8px;">כניסת מורה</h3>
+      <p class="muted" style="margin:0 0 14px;">הזיני את סיסמת המורה לפתיחת לוח הבקרה.</p>
+      <form onsubmit="handleTeacherLogin(event)">
+        <label for="teacherPinInput">סיסמת מורה</label>
+        <input id="teacherPinInput" type="password" placeholder="סיסמה" required />
+        <div class="row-actions" style="margin-top:14px;">
+          <button type="submit" class="btn-primary">כניסה</button>
+          <button type="button" class="btn-soft" onclick="closeTeacherModal()">ביטול</button>
+        </div>
+        <div id="teacherAuthError"></div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      doc,
+      setDoc,
+      onSnapshot
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBT5r2Qmw3-3pCsTVz7zS9GNih906F8g3Y",
+      authDomain: "mushka-bb97a.firebaseapp.com",
+      projectId: "mushka-bb97a",
+      storageBucket: "mushka-bb97a.firebasestorage.app",
+      messagingSenderId: "1094342079549",
+      appId: "1:1094342079549:web:dc3825e05be60394e6e654",
+      measurementId: "G-8BE6TN79M9"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const campaignDocRef = doc(db, "mivtzaChet", "mainState");
+
+    const STORAGE_FALLBACK_KEY = "mivtza_chet_local_v2";
+
+    function defaultState() {
+      return {
+        settings: {
+          title: "מבצע כיתתי — כיתה ח׳",
+          teacherPin: "1234",
+          announcement: "",
+          showBonusTab: false
+        },
+        students: [],
+        tasks: [
+          { id: "t_d1", title: "הכנת שיעורי בית בזמן", type: "daily", points: 5 },
+          { id: "t_d2", title: "סדר וארגון יומי", type: "daily", points: 4 },
+          { id: "t_w1", title: "חזרה מסודרת על חומר השבוע", type: "weekly", points: 15 },
+          { id: "t_b1", title: "עזרה מיוחדת לחברה בכיתה", type: "bonus", points: 10 }
+        ],
+        prizes: [
+          { id: "p_1", name: "פחית", cost: 10, desc: "פחית לבחירה" },
+          { id: "p_2", name: "שוקולד", cost: 20, desc: "חטיף שוקולד מפנק" }
+        ],
+        quizzes: [],
+        // quizAttempts[studentId][quizId] = { scorePoints, correctCount, totalQuestions, hebrewDate }
+        quizAttempts: {},
+        // manualPoints[studentId] = [{ id, delta, reason, hebrewDate }]
+        manualPoints: {},
+        bonusItems: [],
+        reports: {},
+        weeklyReports: {},
+        // purchases[studentId] = [{ id, prizeName, cost, hebrewDate, isoDate, delivered }]
+        purchases: {}
+      };
+    }
+
+    let state = defaultState();
+    let currentStudentId = null;
+    let isTeacherLoggedIn = false;
+    let selectedTeacherStudentId = null;
+    let crownTapCount = 0;
+    let crownTapTimer = null;
+
+    function setSyncStatus(mode, text) {
+      const dot = document.getElementById("syncDot");
+      const label = document.getElementById("syncText");
+      dot.className = "dot";
+      if (mode === "syncing") dot.classList.add("syncing");
+      if (mode === "offline") dot.classList.add("offline");
+      label.textContent = text;
+    }
+
+    function normalizeState(raw) {
+      const base = defaultState();
+      if (!raw || typeof raw !== "object") return base;
+      return {
+        settings: { ...base.settings, ...(raw.settings || {}) },
+        students: Array.isArray(raw.students) ? raw.students : [],
+        tasks: Array.isArray(raw.tasks) ? raw.tasks : base.tasks,
+        prizes: Array.isArray(raw.prizes) ? raw.prizes : base.prizes,
+        quizzes: Array.isArray(raw.quizzes) ? raw.quizzes : [],
+        quizAttempts: raw.quizAttempts && typeof raw.quizAttempts === "object" ? raw.quizAttempts : {},
+        manualPoints: raw.manualPoints && typeof raw.manualPoints === "object" ? raw.manualPoints : {},
+        bonusItems: Array.isArray(raw.bonusItems) ? raw.bonusItems : [],
+        reports: raw.reports && typeof raw.reports === "object" ? raw.reports : {},
+        weeklyReports: raw.weeklyReports && typeof raw.weeklyReports === "object" ? raw.weeklyReports : {},
+        purchases: raw.purchases && typeof raw.purchases === "object" ? raw.purchases : {}
+      };
+    }
+
+    async function persistState() {
+      try {
+        localStorage.setItem(STORAGE_FALLBACK_KEY, JSON.stringify(state));
+      } catch (_) {}
+
+      setSyncStatus("syncing", "שומר בענן...");
+      try {
+        await setDoc(campaignDocRef, state, { merge: false });
+        setSyncStatus("", "מסונכרן לענן");
+      } catch (err) {
+        console.error("Firestore save error:", err);
+        setSyncStatus("offline", "שמור מקומית (בדקי מגבלת גודל/חוקי ענן)");
+      }
+    }
+
+    function startRealtimeListener() {
+      setSyncStatus("syncing", "מתחבר לענן...");
+      try {
+        const localSaved = localStorage.getItem(STORAGE_FALLBACK_KEY);
+        if (localSaved) {
+          state = normalizeState(JSON.parse(localSaved));
+          renderAll();
+        }
+      } catch (_) {}
+
+      onSnapshot(
+        campaignDocRef,
+        (snap) => {
+          if (snap.exists()) {
+            state = normalizeState(snap.data());
+            try {
+              localStorage.setItem(STORAGE_FALLBACK_KEY, JSON.stringify(state));
+            } catch (_) {}
+            setSyncStatus("", "מחובר בזמן אמת");
+            renderAll();
+          } else {
+            setDoc(campaignDocRef, state)
+              .then(() => setSyncStatus("", "מחובר בזמן אמת"))
+              .catch(() => setSyncStatus("offline", "מצב מקומי"));
+            renderAll();
+          }
+        },
+        (err) => {
+          console.error("Firestore listen error:", err);
+          setSyncStatus("offline", "חיבור ענן מוגבל");
+          renderAll();
+        }
+      );
+    }
+
+    // --- תאריכים עבריים והגבלת יומיים אחורה ---
+    const hebrewDateFormatter = new Intl.DateTimeFormat("he-IL-u-ca-hebrew", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+
+    const hebrewShortFormatter = new Intl.DateTimeFormat("he-IL-u-ca-hebrew", {
+      day: "numeric",
+      month: "long"
+    });
+
+    function toIsoDateKey(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+      const d = String(dateObj.getDate()).padStart(2, "0");
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatHebrewFull(dateObj) {
+      return hebrewDateFormatter.format(dateObj);
+    }
+
+    function formatHebrewShort(dateObj) {
+      return hebrewShortFormatter.format(dateObj);
+    }
+
+    function getAllowedReportingDays() {
+      const days = [];
+      for (let offset = 0; offset >= -2; offset--) {
+        const d = new Date();
+        d.setHours(12, 0, 0, 0);
+        d.setDate(d.getDate() + offset);
+        const key = toIsoDateKey(d);
+        let labelSuffix = "";
+        if (offset === 0) labelSuffix = " (היום)";
+        else if (offset === -1) labelSuffix = " (אתמול)";
+        else if (offset === -2) labelSuffix = " (שלשום — יום אחרון לדיווח)";
+        days.push({
+          key,
+          offset,
+          label: `${formatHebrewShort(d)}${labelSuffix}`,
+          fullHebrew: formatHebrewFull(d)
+        });
+      }
+      return days;
+    }
+
+    function getWeekKeyForDate(dateObj) {
+      const d = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate(), 12, 0, 0);
+      const dayOfWeek = d.getDay();
+      d.setDate(d.getDate() - dayOfWeek);
+      return toIsoDateKey(d);
+    }
+
+    function getAllowedReportingWeeks() {
+      const weeks = [];
+      for (let wOffset = 0; wOffset >= -1; wOffset--) {
+        const d = new Date();
+        d.setHours(12, 0, 0, 0);
+        d.setDate(d.getDate() + wOffset * 7);
+        const wKey = getWeekKeyForDate(d);
+        const start = new Date(wKey + "T12:00:00");
+        const end = new Date(start);
+        end.setDate(start.getDate() + 6);
+        const tag = wOffset === 0 ? "השבוע הנוכחי" : "השבוע הקודם";
+        weeks.push({
+          key: wKey,
+          label: `${tag} (${formatHebrewShort(start)} – ${formatHebrewShort(end)})`
+        });
+      }
+      return weeks;
+    }
+
+    // --- חישובי נקודות ---
+    function computeStudentPoints(studentId) {
+      let totalEarned = 0;
+
+      const stuDaily = state.reports[studentId] || {};
+      for (const dayKey of Object.keys(stuDaily)) {
+        const dayTasks = stuDaily[dayKey] || {};
+        for (const taskId of Object.keys(dayTasks)) {
+          if (dayTasks[taskId]) {
+            const task = state.tasks.find((t) => t.id === taskId);
+            if (task) totalEarned += Number(task.points || 0);
+          }
+        }
+      }
+
+      const stuWeekly = state.weeklyReports[studentId] || {};
+      for (const weekKey of Object.keys(stuWeekly)) {
+        const weekTasks = stuWeekly[weekKey] || {};
+        for (const taskId of Object.keys(weekTasks)) {
+          if (weekTasks[taskId]) {
+            const task = state.tasks.find((t) => t.id === taskId);
+            if (task) totalEarned += Number(task.points || 0);
+          }
+        }
+      }
+
+      // נקודות מחידונים
+      const stuQuizzes = state.quizAttempts[studentId] || {};
+      for (const qId of Object.keys(stuQuizzes)) {
+        const att = stuQuizzes[qId];
+        if (att) totalEarned += Number(att.scorePoints || 0);
+      }
+
+      // נקודות ידניות מהמורה (יכולות להיות חיוביות או שליליות)
+      const stuManual = state.manualPoints[studentId] || [];
+      for (const m of stuManual) {
+        totalEarned += Number(m.delta || 0);
+      }
+
+      totalEarned = Math.max(0, totalEarned);
+
+      const stuPurchases = state.purchases[studentId] || [];
+      const spentOnPrizes = stuPurchases.reduce((sum, p) => sum + Number(p.cost || 0), 0);
+      const redeemablePoints = Math.max(0, totalEarned - spentOnPrizes);
+
+      return {
+        totalPoints: totalEarned,
+        redeemablePoints,
+        spentOnPrizes
+      };
+    }
+
+    function getRankedStudents() {
+      return state.students
+        .map((s) => ({
+          ...s,
+          ...computeStudentPoints(s.id)
+        }))
+        .sort((a, b) => {
+          if (b.totalPoints !== a.totalPoints) return b.totalPoints - a.totalPoints;
+          if (b.redeemablePoints !== a.redeemablePoints) return b.redeemablePoints - a.redeemablePoints;
+          return a.name.localeCompare(b.name, "he");
+        });
+    }
+
+    function getAllPendingDeliveries() {
+      const list = [];
+      for (const st of state.students) {
+        const arr = state.purchases[st.id] || [];
+        arr.forEach((p, idx) => {
+          if (!p.delivered) {
+            list.push({
+              studentId: st.id,
+              studentName: st.name,
+              purchaseIndex: idx,
+              purchaseId: p.id,
+              prizeName: p.prizeName,
+              cost: p.cost,
+              hebrewDate: p.hebrewDate || p.isoDate || ""
+            });
+          }
+        });
+      }
+      return list;
+    }
+
+    // --- רינדור כללי ---
+    function renderAll() {
+      document.title = state.settings.title || "מבצע כיתתי — כיתה ח׳";
+      document.getElementById("campaignTitle").textContent = state.settings.title || "מבצע כיתתי — כיתה ח׳";
+      document.getElementById("hebrewTodayLabel").textContent = formatHebrewFull(new Date());
+
+      const annBox = document.getElementById("announcementBox");
+      const annText = document.getElementById("announcementText");
+      if (state.settings.announcement && state.settings.announcement.trim()) {
+        annText.textContent = state.settings.announcement.trim();
+        annBox.classList.remove("hidden");
+      } else {
+        annBox.classList.add("hidden");
+      }
+
+      renderTopFourLeaderboard();
+      renderStudentLoginDropdown();
+
+      if (isTeacherLoggedIn) {
+        document.getElementById("studentLoginCard").classList.add("hidden");
+        document.getElementById("studentDashboard").classList.add("hidden");
+        document.getElementById("teacherDashboard").classList.remove("hidden");
+        document.getElementById("logoutBtn").classList.remove("hidden");
+        renderTeacherDashboard();
+      } else if (currentStudentId && state.students.some((s) => s.id === currentStudentId)) {
+        document.getElementById("studentLoginCard").classList.add("hidden");
+        document.getElementById("teacherDashboard").classList.add("hidden");
+        document.getElementById("studentDashboard").classList.remove("hidden");
+        document.getElementById("logoutBtn").classList.remove("hidden");
+        renderStudentDashboard();
+      } else {
+        currentStudentId = null;
+        document.getElementById("studentDashboard").classList.add("hidden");
+        document.getElementById("teacherDashboard").classList.add("hidden");
+        document.getElementById("studentLoginCard").classList.remove("hidden");
+        document.getElementById("logoutBtn").classList.add("hidden");
+      }
+    }
+
+    function renderTopFourLeaderboard() {
+      const grid = document.getElementById("topFourGrid");
+      const ranked = getRankedStudents();
+      const topFour = ranked.slice(0, 4);
+
+      if (topFour.length === 0) {
+        grid.innerHTML = `<div class="muted">עדיין לא נוספו תלמידות למבצע.</div>`;
+        return;
+      }
+
+      const medals = ["🥇", "🥈", "🥉", "4️⃣"];
+      grid.innerHTML = topFour
+        .map(
+          (st, idx) => `
+          <div class="leader-card ${idx === 0 ? "rank-1" : ""}">
+            <div class="rank-badge">${medals[idx] || idx + 1}</div>
+            <div style="font-weight:800; font-size:1.05rem;">${escapeHtml(st.name)}</div>
+            <div style="margin-top:6px; font-weight:900; font-size:1.25rem; color:var(--primary-dark);">
+              ${st.totalPoints} נק׳
+            </div>
+            <div class="muted">זמין למימוש: ${st.redeemablePoints} נק׳</div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderStudentLoginDropdown() {
+      const select = document.getElementById("loginStudentSelect");
+      const prevVal = select.value;
+      if (state.students.length === 0) {
+        select.innerHTML = `<option value="">אין תלמידות רשומות עדיין</option>`;
+        return;
+      }
+      select.innerHTML =
+        `<option value="">-- בחרי את שמך --</option>` +
+        state.students
+          .map((s) => `<option value="${escapeAttr(s.id)}">${escapeHtml(s.name)}</option>`)
+          .join("");
+      if (state.students.some((s) => s.id === prevVal)) {
+        select.value = prevVal;
+      }
+    }
+
+    // --- כניסה ויציאה ---
+    window.handleStudentLogin = function (e) {
+      e.preventDefault();
+      const studentId = document.getElementById("loginStudentSelect").value;
+      const pin = document.getElementById("loginStudentPin").value.trim();
+      const msgBox = document.getElementById("studentLoginMsg");
+
+      const student = state.students.find((s) => s.id === studentId);
+      if (!student || String(student.pin) !== pin) {
+        msgBox.innerHTML = `<div class="alert err">שם התלמידה או הסיסמה האישית אינם תואמים.</div>`;
+        return;
+      }
+
+      currentStudentId = student.id;
+      isTeacherLoggedIn = false;
+      document.getElementById("loginStudentPin").value = "";
+      msgBox.innerHTML = "";
+      renderAll();
+    };
+
+    window.logoutCurrentUser = function () {
+      currentStudentId = null;
+      isTeacherLoggedIn = false;
+      selectedTeacherStudentId = null;
+      renderAll();
+    };
+
+    document.getElementById("crownTrigger").addEventListener("click", () => {
+      crownTapCount++;
+      clearTimeout(crownTapTimer);
+      crownTapTimer = setTimeout(() => {
+        crownTapCount = 0;
+      }, 900);
+
+      if (crownTapCount >= 3) {
+        crownTapCount = 0;
+        openTeacherModal();
+      }
+    });
+
+    function openTeacherModal() {
+      document.getElementById("teacherAuthError").innerHTML = "";
+      document.getElementById("teacherPinInput").value = "";
+      document.getElementById("teacherAuthModal").classList.remove("hidden");
+      setTimeout(() => document.getElementById("teacherPinInput").focus(), 50);
+    }
+
+    window.closeTeacherModal = function () {
+      document.getElementById("teacherAuthModal").classList.add("hidden");
+    };
+
+    window.handleTeacherLogin = function (e) {
+      e.preventDefault();
+      const entered = document.getElementById("teacherPinInput").value.trim();
+      const expected = String(state.settings.teacherPin || "1234");
+      if (entered === expected) {
+        isTeacherLoggedIn = true;
+        currentStudentId = null;
+        closeTeacherModal();
+        renderAll();
+      } else {
+        document.getElementById("teacherAuthError").innerHTML = `<div class="alert err">סיסמת מורה שגויה.</div>`;
+      }
+    };
+
+    // --- דשבורד תלמידה ---
+    function renderStudentDashboard() {
+      const student = state.students.find((s) => s.id === currentStudentId);
+      if (!student) return;
+
+      const ranked = getRankedStudents();
+      const myIndex = ranked.findIndex((r) => r.id === student.id);
+      const myStats = ranked[myIndex] || { totalPoints: 0, redeemablePoints: 0, spentOnPrizes: 0 };
+
+      const classTotal = ranked.reduce((acc, r) => acc + r.totalPoints, 0);
+      const classAvg = ranked.length > 0 ? Math.round((classTotal / ranked.length) * 10) / 10 : 0;
+      const sharePct = classTotal > 0 ? Math.round((myStats.totalPoints / classTotal) * 100) : 0;
+      const topScore = ranked.length > 0 ? ranked[0].totalPoints : 0;
+      const gapToTop = Math.max(0, topScore - myStats.totalPoints);
+      const pctToTop = topScore > 0 ? Math.min(100, Math.round((myStats.totalPoints / topScore) * 100)) : 0;
+
+      document.getElementById("studentWelcomeName").textContent = student.name;
+      document.getElementById("studentRankBadge").textContent = `מקום ${myIndex + 1} מתוך ${ranked.length} בכיתה`;
+
+      document.getElementById("statRedeemable").textContent = myStats.redeemablePoints;
+      document.getElementById("statTotal").textContent = myStats.totalPoints;
+      document.getElementById("statClassAvg").textContent = classAvg;
+
+      const diffAvg = Math.round((myStats.totalPoints - classAvg) * 10) / 10;
+      document.getElementById("statDiffAvg").textContent =
+        diffAvg >= 0 ? `${diffAvg}+ נק׳ מעל הממוצע הכיתתי` : `${Math.abs(diffAvg)} נק׳ מתחת לממוצע הכיתתי`;
+
+      document.getElementById("statSharePct").textContent = `${sharePct}%`;
+      document.getElementById("statGapToTop").textContent =
+        myIndex === 0 ? "את מובילה את הכיתה כרגע!" : `פער של ${gapToTop} נק׳ מהמקום הראשון`;
+
+      document.getElementById("progressBarFill").style.width = `${pctToTop}%`;
+      document.getElementById("progressBarLabel").textContent = `${pctToTop}%`;
+
+      const bonusBtn = document.getElementById("bonusTabBtn");
+      if (state.settings.showBonusTab) {
+        bonusBtn.classList.remove("hidden");
+      } else {
+        bonusBtn.classList.add("hidden");
+        const activeTab = document.querySelector(".tab-btn[data-stab].active");
+        if (activeTab && activeTab.dataset.stab === "bonus") {
+          switchStudentTab("tasks");
+        }
+      }
+
+      populateDateAndWeekSelectors();
+      renderStudentTasks();
+      renderStudentQuizzes();
+      renderPrizesShop(myStats.redeemablePoints);
+      renderStudentHistory(student.id);
+      renderBonusTabForStudent();
+    }
+
+    function populateDateAndWeekSelectors() {
+      const daySel = document.getElementById("reportDaySelect");
+      const weekSel = document.getElementById("reportWeekSelect");
+      const prevDay = daySel.value;
+      const prevWeek = weekSel.value;
+
+      const days = getAllowedReportingDays();
+      daySel.innerHTML = days
+        .map((d) => `<option value="${d.key}">${escapeHtml(d.label)}</option>`)
+        .join("");
+      daySel.value = days.some((d) => d.key === prevDay) ? prevDay : days[0].key;
+
+      const weeks = getAllowedReportingWeeks();
+      weekSel.innerHTML = weeks
+        .map((w) => `<option value="${w.key}">${escapeHtml(w.label)}</option>`)
+        .join("");
+      weekSel.value = weeks.some((w) => w.key === prevWeek) ? prevWeek : weeks[0].key;
+    }
+
+    function renderStudentTasks() {
+      const dayKey = document.getElementById("reportDaySelect").value;
+      const weekKey = document.getElementById("reportWeekSelect").value;
+      const stuDayMap = (state.reports[currentStudentId] && state.reports[currentStudentId][dayKey]) || {};
+      const stuWeekMap =
+        (state.weeklyReports[currentStudentId] && state.weeklyReports[currentStudentId][weekKey]) || {};
+
+      document.getElementById("dailyTasksContainer").innerHTML = renderTaskListHtml(
+        state.tasks.filter((t) => t.type === "daily"),
+        (t) => Boolean(stuDayMap[t.id]),
+        (t) => `toggleDailyOrBonusTask('${t.id}', '${dayKey}')`,
+        "daily"
+      );
+
+      document.getElementById("weeklyTasksContainer").innerHTML = renderTaskListHtml(
+        state.tasks.filter((t) => t.type === "weekly"),
+        (t) => Boolean(stuWeekMap[t.id]),
+        (t) => `toggleWeeklyTask('${t.id}', '${weekKey}')`,
+        "weekly"
+      );
+
+      document.getElementById("specialBonusTasksContainer").innerHTML = renderTaskListHtml(
+        state.tasks.filter((t) => t.type === "bonus"),
+        (t) => Boolean(stuDayMap[t.id]),
+        (t) => `toggleDailyOrBonusTask('${t.id}', '${dayKey}')`,
+        "bonus"
+      );
+    }
+
+    function renderTaskListHtml(list, isCheckedFn, onChangeExprFn, badgeType) {
+      if (!list.length) {
+        return `<div class="muted">אין משימות בקטגוריה זו כרגע.</div>`;
+      }
+      const chipClass = badgeType === "bonus" ? "bonus" : badgeType === "weekly" ? "weekly" : "";
+      return list
+        .map((t) => {
+          const checked = isCheckedFn(t);
+          const handler = onChangeExprFn(t);
+          return `
+            <div class="task-item ${checked ? "done" : ""}">
+              <label class="task-left" style="margin:0;">
+                <input type="checkbox" ${checked ? "checked" : ""} onchange="${handler}" />
+                <span style="font-weight:700;">${escapeHtml(t.title)}</span>
+              </label>
+              <span class="pts-chip ${chipClass}">+${Number(t.points || 0)} נק׳</span>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    window.toggleDailyOrBonusTask = async function (taskId, dayKey) {
+      const allowedKeys = new Set(getAllowedReportingDays().map((d) => d.key));
+      if (!allowedKeys.has(dayKey)) {
+        alert("ניתן לדווח משימות יומיות עד יומיים אחורה בלבד.");
+        renderStudentTasks();
+        return;
+      }
+
+      if (!state.reports[currentStudentId]) state.reports[currentStudentId] = {};
+      if (!state.reports[currentStudentId][dayKey]) state.reports[currentStudentId][dayKey] = {};
+      state.reports[currentStudentId][dayKey][taskId] = !Boolean(state.reports[currentStudentId][dayKey][taskId]);
+      await persistState();
+      renderStudentDashboard();
+    };
+
+    window.toggleWeeklyTask = async function (taskId, weekKey) {
+      const allowedWeeks = new Set(getAllowedReportingWeeks().map((w) => w.key));
+      if (!allowedWeeks.has(weekKey)) {
+        alert("ניתן לדווח משימות שבועיות עבור השבוע הנוכחי או השבוע הקודם בלבד.");
+        renderStudentTasks();
+        return;
+      }
+
+      if (!state.weeklyReports[currentStudentId]) state.weeklyReports[currentStudentId] = {};
+      if (!state.weeklyReports[currentStudentId][weekKey]) state.weeklyReports[currentStudentId][weekKey] = {};
+      state.weeklyReports[currentStudentId][weekKey][taskId] = !Boolean(state.weeklyReports[currentStudentId][weekKey][taskId]);
+      await persistState();
+      renderStudentDashboard();
+    };
+
+    // --- חידונים לתלמידה ---
+    function renderStudentQuizzes() {
+      const container = document.getElementById("studentQuizzesContainer");
+      if (!state.quizzes.length) {
+        container.innerHTML = `<div class="muted">אין חידונים פתוחים כרגע.</div>`;
+        return;
+      }
+
+      const myAttempts = state.quizAttempts[currentStudentId] || {};
+
+      container.innerHTML = state.quizzes
+        .map((q) => {
+          const prevAttempt = myAttempts[q.id];
+          const locked = prevAttempt && q.mode !== "retry";
+          const ptsPerQ = Number(q.pointsPerQuestion || 5);
+
+          const qHtml = (q.questions || [])
+            .map(
+              (ques, qIdx) => `
+              <div class="question-box">
+                <div style="font-weight:800; margin-bottom:6px;">
+                  ${qIdx + 1}. ${escapeHtml(ques.prompt)} <span class="pts-chip" style="margin-right:6px;">+${ptsPerQ} נק׳</span>
+                </div>
+                ${(ques.options || [])
+                  .map(
+                    (opt, oIdx) => `
+                    <label class="option-row">
+                      <input type="radio" name="q_${escapeAttr(q.id)}_${qIdx}" value="${oIdx}" ${locked ? "disabled" : ""} />
+                      <span>${escapeHtml(opt)}</span>
+                    </label>
+                  `
+                  )
+                  .join("")}
+              </div>
+            `
+            )
+            .join("");
+
+          return `
+            <div class="quiz-card" style="margin-bottom:16px;">
+              <div>
+                <div style="font-weight:900; font-size:1.1rem; margin-bottom:8px;">${escapeHtml(q.title)}</div>
+                ${qHtml}
+              </div>
+              <div>
+                ${
+                  locked
+                    ? `<div class="alert ok">ענית על חידון זה וקיבלת <strong>+${Number(prevAttempt.scorePoints)} נקודות</strong> (${prevAttempt.correctCount}/${prevAttempt.totalQuestions} תשובות נכונות).</div>`
+                    : `<button class="btn-primary" onclick="submitQuizAnswers('${escapeAttr(q.id)}')">שליחת תשובות וקבלת נקודות</button>`
+                }
+                <div id="quizFeedback_${escapeAttr(q.id)}"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    window.submitQuizAnswers = async function (quizId) {
+      const quiz = state.quizzes.find((q) => q.id === quizId);
+      if (!quiz) return;
+
+      const questions = quiz.questions || [];
+      let correctCount = 0;
+
+      for (let i = 0; i < questions.length; i++) {
+        const selected = document.querySelector(`input[name="q_${CSS.escape(quizId)}_${i}"]:checked`);
+        if (!selected) {
+          alert("יש לענות על כל השאלות בחידון לפני השליחה.");
+          return;
+        }
+        if (Number(selected.value) === Number(questions[i].correctIndex)) {
+          correctCount++;
+        }
+      }
+
+      const ptsPerQ = Number(quiz.pointsPerQuestion || 5);
+      const earned = correctCount * ptsPerQ;
+
+      if (!state.quizAttempts[currentStudentId]) state.quizAttempts[currentStudentId] = {};
+      state.quizAttempts[currentStudentId][quizId] = {
+        scorePoints: earned,
+        correctCount,
+        totalQuestions: questions.length,
+        hebrewDate: formatHebrewFull(new Date())
+      };
+
+      await persistState();
+      renderStudentDashboard();
+      const fb = document.getElementById(`quizFeedback_${quizId}`);
+      if (fb) {
+        fb.innerHTML = `<div class="alert ok">כל הכבוד! ענית נכון על ${correctCount} מתוך ${questions.length} שאלות ונוספו לך <strong>+${earned} נקודות</strong>!</div>`;
+      }
+    };
+
+    // --- חנות פרסים והודעת שליחת בקשה ---
+    function renderPrizesShop(redeemableBalance) {
+      document.getElementById("shopBalanceDisplay").textContent = redeemableBalance;
+      const grid = document.getElementById("prizesGrid");
+
+      if (!state.prizes.length) {
+        grid.innerHTML = `<div class="muted">עדיין לא נוספו פרסים לחנות.</div>`;
+        return;
+      }
+
+      grid.innerHTML = state.prizes
+        .map((p) => {
+          const canAfford = redeemableBalance >= Number(p.cost || 0);
+          return `
+            <div class="prize-card">
+              <div>
+                <div style="font-weight:800; font-size:1.08rem;">${escapeHtml(p.name)}</div>
+                <div class="muted" style="margin-top:4px;">${escapeHtml(p.desc || "")}</div>
+              </div>
+              <div style="display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:8px;">
+                <span class="pts-chip">${Number(p.cost)} נק׳</span>
+                <button
+                  class="btn-success btn-sm"
+                  ${canAfford ? "" : "disabled"}
+                  onclick="redeemPrize('${escapeAttr(p.id)}')"
+                >
+                  ${canAfford ? "מימוש פרס" : "חסרות נקודות"}
+                </button>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    window.redeemPrize = async function (prizeId) {
+      const prize = state.prizes.find((p) => p.id === prizeId);
+      if (!prize) return;
+
+      const stats = computeStudentPoints(currentStudentId);
+      const cost = Number(prize.cost || 0);
+      const msgBox = document.getElementById("prizeMsg");
+
+      if (stats.redeemablePoints < cost) {
+        msgBox.innerHTML = `<div class="alert err">אין מספיק נקודות זמינות למימוש פרס זה.</div>`;
+        return;
+      }
+
+      if (!state.purchases[currentStudentId]) state.purchases[currentStudentId] = [];
+      state.purchases[currentStudentId].unshift({
+        id: "pur_" + Date.now(),
+        prizeName: prize.name,
+        cost,
+        hebrewDate: formatHebrewFull(new Date()),
+        isoDate: toIsoDateKey(new Date()),
+        delivered: false
+      });
+
+      await persistState();
+      renderStudentDashboard();
+      document.getElementById("prizeMsg").innerHTML = `
+        <div class="alert ok">בקשתך נשלחה! תקבלי את הפרס בכיתה בע״ה.</div>
+      `;
+    };
+
+    function renderStudentHistory(studentId) {
+      const purchases = state.purchases[studentId] || [];
+      const pBox = document.getElementById("myPurchasesBox");
+      if (!purchases.length) {
+        pBox.innerHTML = `<div class="muted">עדיין לא מימשת פרסים.</div>`;
+      } else {
+        pBox.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>פרס</th><th>נקודות</th><th>תאריך עברי</th><th>סטטוס</th></tr></thead>
+              <tbody>
+                ${purchases
+                  .map(
+                    (p) => `
+                  <tr>
+                    <td>${escapeHtml(p.prizeName)}</td>
+                    <td>${Number(p.cost)}</td>
+                    <td>${escapeHtml(p.hebrewDate || p.isoDate || "")}</td>
+                    <td>${p.delivered ? "נמסר בכיתה" : "בקשה נשלחה"}</td>
+                  </tr>
+                `
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      const mBox = document.getElementById("myManualPtsBox");
+      const manualList = state.manualPoints[studentId] || [];
+      if (!manualList.length) {
+        mBox.innerHTML = `<div class="muted">אין עדכוני נקודות ידניים.</div>`;
+      } else {
+        mBox.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>שינוי נקודות</th><th>סיבה</th><th>תאריך עברי</th></tr></thead>
+              <tbody>
+                ${manualList
+                  .map(
+                    (m) => `
+                  <tr>
+                    <td>${Number(m.delta) >= 0 ? "+" + Number(m.delta) : Number(m.delta)}</td>
+                    <td>${escapeHtml(m.reason || "עדכון מורה")}</td>
+                    <td>${escapeHtml(m.hebrewDate || "")}</td>
+                  </tr>
+                `
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+
+      const rBox = document.getElementById("myReportsBox");
+      const dayMap = state.reports[studentId] || {};
+      const entries = [];
+      Object.keys(dayMap)
+        .sort()
+        .reverse()
+        .forEach((dayKey) => {
+          const tasksObj = dayMap[dayKey] || {};
+          Object.keys(tasksObj).forEach((tId) => {
+            if (tasksObj[tId]) {
+              const t = state.tasks.find((x) => x.id === tId);
+              if (t) entries.push({ period: dayKey, title: t.title, pts: t.points });
+            }
+          });
+        });
+
+      if (!entries.length) {
+        rBox.innerHTML = `<div class="muted">עדיין לא דווחו משימות.</div>`;
+      } else {
+        rBox.innerHTML = `
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>תאריך</th><th>משימה</th><th>נקודות</th></tr></thead>
+              <tbody>
+                ${entries
+                  .slice(0, 40)
+                  .map(
+                    (e) => `
+                  <tr>
+                    <td>${escapeHtml(e.period)}</td>
+                    <td>${escapeHtml(e.title)}</td>
+                    <td>+${Number(e.pts)}</td>
+                  </tr>
+                `
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+    }
+
+    // --- לשונית בונוסים לתלמידה (כולל PDF ותמונות) ---
+    function renderBonusTabForStudent() {
+      const grid = document.getElementById("bonusContentGrid");
+      const items = state.bonusItems || [];
+      if (!items.length) {
+        grid.innerHTML = `<div class="muted">אין תכנים בלשונית הבונוסים כרגע.</div>`;
+        return;
+      }
+
+      grid.innerHTML = items
+        .map((item) => {
+          const src = item.dataUrl || item.url || "";
+          let mediaHtml = "";
+
+          if (item.type === "video" && src) {
+            const ytId = extractYouTubeId(src);
+            if (ytId) {
+              mediaHtml = `<iframe src="https://www.youtube.com/embed/${escapeAttr(ytId)}" allowfullscreen></iframe>`;
+            } else {
+              mediaHtml = `<video controls src="${escapeAttr(src)}"></video>`;
+            }
+          } else if (item.type === "image" && src) {
+            mediaHtml = `<img src="${escapeAttr(src)}" alt="${escapeAttr(item.title)}" />`;
+          } else if (item.type === "pdf" && src) {
+            mediaHtml = `
+              <div style="margin-top:10px;">
+                <a class="btn-soft btn-sm" href="${escapeAttr(src)}" target="_blank" rel="noopener" download="${escapeAttr(item.fileName || "document.pdf")}">
+                  📄 פתיחה / הורדת קובץ PDF
+                </a>
+              </div>
+              <iframe src="${escapeAttr(src)}" title="${escapeAttr(item.title)}"></iframe>
+            `;
+          }
+
+          return `
+            <div class="bonus-media-card">
+              <div style="font-weight:800; font-size:1.05rem;">${escapeHtml(item.title)}</div>
+              ${item.text ? `<p style="margin:6px 0 0;">${escapeHtml(item.text)}</p>` : ""}
+              ${
+                item.url && item.type === "note"
+                  ? `<div style="margin-top:8px;"><a href="${escapeAttr(item.url)}" target="_blank" rel="noopener">פתיחת קישור</a></div>`
+                  : ""
+              }
+              ${mediaHtml}
+            </div>
+          `;
+        })
+        .join("");
+    }
+
+    function extractYouTubeId(url) {
+      try {
+        const u = new URL(url);
+        if (u.hostname.includes("youtu.be")) return u.pathname.slice(1);
+        if (u.searchParams.get("v")) return u.searchParams.get("v");
+        const m = u.pathname.match(/\/embed\/([^/?]+)/);
+        return m ? m[1] : null;
+      } catch (_) {
+        return null;
+      }
+    }
+
+    // --- החלפת לשוניות ---
+    window.switchStudentTab = function (tabName) {
+      document.querySelectorAll(".tab-btn[data-stab]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.stab === tabName);
+      });
+      ["tasks", "quizzes", "prizes", "history", "bonus"].forEach((name) => {
+        const el = document.getElementById(`stab-${name}`);
+        if (el) el.classList.toggle("hidden", name !== tabName);
+      });
+    };
+
+    window.switchTeacherTab = function (tabName) {
+      document.querySelectorAll(".tab-btn[data-ttab]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.ttab === tabName);
+      });
+      ["overview", "deliveries", "students", "tasks", "quizzes", "prizes", "bonusTab", "settings"].forEach((name) => {
+        const el = document.getElementById(`ttab-${name}`);
+        if (el) el.classList.toggle("hidden", name !== tabName);
+      });
+    };
+
+    // --- לוח בקרה למורה ---
+    function renderTeacherDashboard() {
+      const ranked = getRankedStudents();
+      const totalPts = ranked.reduce((s, x) => s + x.totalPoints, 0);
+      const pendingList = getAllPendingDeliveries();
+
+      document.getElementById("tStatStudents").textContent = ranked.length;
+      document.getElementById("tStatTotalPts").textContent = totalPts;
+      document.getElementById("tStatPendingPrizes").textContent = pendingList.length;
+      document.getElementById("pendingTabBadge").textContent = pendingList.length;
+      document.getElementById("tStatQuizzes").textContent = state.quizzes.length;
+
+      // עדכון רשימת בחירת תלמידה לנקודות ידניות
+      const manSel = document.getElementById("manualStudentSelect");
+      const prevMan = manSel.value;
+      manSel.innerHTML = state.students.length
+        ? state.students.map((s) => `<option value="${escapeAttr(s.id)}">${escapeHtml(s.name)}</option>`).join("")
+        : `<option value="">אין תלמידות</option>`;
+      if (state.students.some((s) => s.id === prevMan)) manSel.value = prevMan;
+
+      const tbody = document.getElementById("teacherStudentsTableBody");
+      if (!ranked.length) {
+        tbody.innerHTML = `<tr><td colspan="6" class="muted">אין תלמידות עדיין.</td></tr>`;
+      } else {
+        tbody.innerHTML = ranked
+          .map((st, idx) => {
+            const pPending = (state.purchases[st.id] || []).filter((x) => !x.delivered).length;
+            return `
+              <tr>
+                <td><strong>#${idx + 1}</strong></td>
+                <td><strong>${escapeHtml(st.name)}</strong></td>
+                <td>${st.redeemablePoints}</td>
+                <td><strong>${st.totalPoints}</strong></td>
+                <td>${pPending}</td>
+                <td><button class="btn-soft btn-sm" onclick="openStudentDetail('${escapeAttr(st.id)}')">פירוט</button></td>
+              </tr>
+            `;
+          })
+          .join("");
+      }
+
+      if (selectedTeacherStudentId) {
+        renderTeacherStudentDetail(selectedTeacherStudentId);
+      }
+
+      renderTeacherDeliveries(pendingList);
+      renderTeacherStudentsManager();
+      renderTeacherTasksManager();
+      renderQuizBuilderIfEmpty();
+      renderTeacherQuizzesList();
+      renderTeacherPrizesManager();
+      renderTeacherBonusManager();
+      fillSettingsForm();
+    }
+
+    window.applyManualPoints = async function (e) {
+      e.preventDefault();
+      const studentId = document.getElementById("manualStudentSelect").value;
+      const delta = Number(document.getElementById("manualPointsDelta").value);
+      const reason = document.getElementById("manualPointsReason").value.trim() || "עדכון נקודות ע״י המורה";
+      const msg = document.getElementById("manualPointsMsg");
+
+      if (!studentId || !Number.isFinite(delta) || delta === 0) {
+        msg.innerHTML = `<div class="alert err">יש לבחור תלמידה ולהזין כמות נקודות שונה מ-0.</div>`;
+        return;
+      }
+
+      if (!state.manualPoints[studentId]) state.manualPoints[studentId] = [];
+      state.manualPoints[studentId].unshift({
+        id: "m_" + Date.now(),
+        delta,
+        reason,
+        hebrewDate: formatHebrewFull(new Date())
+      });
+
+      document.getElementById("manualPointsDelta").value = "";
+      document.getElementById("manualPointsReason").value = "";
+      await persistState();
+      renderTeacherDashboard();
+      document.getElementById("manualPointsMsg").innerHTML = `<div class="alert ok">הנקודות עודכנו בהצלחה!</div>`;
+    };
+
+    function renderTeacherDeliveries(pendingList) {
+      const box = document.getElementById("teacherPendingDeliveriesList");
+      if (!pendingList.length) {
+        box.innerHTML = `<div class="muted">אין כרגע פרסים שממתינים לחלוקה.</div>`;
+        return;
+      }
+
+      box.innerHTML = pendingList
+        .map(
+          (item) => `
+          <div class="task-item">
+            <div>
+              <strong>${escapeHtml(item.studentName)}</strong> —
+              <span>${escapeHtml(item.prizeName)}</span>
+              <span class="pts-chip" style="margin-right:8px;">${Number(item.cost)} נק׳</span>
+              <span class="muted">(${escapeHtml(item.hebrewDate)})</span>
+            </div>
+            <button
+              class="btn-success btn-sm"
+              onclick="markPrizeDelivered('${escapeAttr(item.studentId)}', '${escapeAttr(item.purchaseId)}')"
+            >
+              ✔ נמסר / ניתן (הסרה מהרשימה)
+            </button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    window.markPrizeDelivered = async function (studentId, purchaseId) {
+      const list = state.purchases[studentId] || [];
+      const found = list.find((p) => p.id === purchaseId);
+      if (found) {
+        found.delivered = true;
+      }
+      await persistState();
+      renderTeacherDashboard();
+    };
+
+    window.openStudentDetail = function (studentId) {
+      selectedTeacherStudentId = studentId;
+      document.getElementById("teacherStudentDetailCard").classList.remove("hidden");
+      renderTeacherStudentDetail(studentId);
+    };
+
+    window.closeStudentDetail = function () {
+      selectedTeacherStudentId = null;
+      document.getElementById("teacherStudentDetailCard").classList.add("hidden");
+    };
+
+    function renderTeacherStudentDetail(studentId) {
+      const st = state.students.find((x) => x.id === studentId);
+      if (!st) return;
+      const pts = computeStudentPoints(studentId);
+      const pList = state.purchases[studentId] || [];
+      const mList = state.manualPoints[studentId] || [];
+      const dayMap = state.reports[studentId] || {};
+
+      document.getElementById("detailStudentName").textContent = st.name;
+
+      const rows = [];
+      Object.keys(dayMap)
+        .sort()
+        .reverse()
+        .forEach((dKey) => {
+          const tMap = dayMap[dKey] || {};
+          Object.keys(tMap).forEach((tId) => {
+            if (tMap[tId]) {
+              const t = state.tasks.find((x) => x.id === tId);
+              rows.push(`<li>${escapeHtml(dKey)} — ${escapeHtml(t ? t.title : tId)} (${t ? t.points : 0} נק׳)</li>`);
+            }
+          });
+        });
+
+      document.getElementById("teacherStudentDetailBody").innerHTML = `
+        <p>
+          <strong>סיסמה אישית:</strong> <code>${escapeHtml(String(st.pin))}</code> |
+          <strong>יתרה למימוש:</strong> ${pts.redeemablePoints} |
+          <strong>סה״כ במבצע:</strong> ${pts.totalPoints}
+        </p>
+        <div class="grid-3">
+          <div>
+            <strong>דיווחי משימות (${rows.length}):</strong>
+            <ul>${rows.length ? rows.join("") : `<li class="muted">אין דיווחים</li>`}</ul>
+          </div>
+          <div>
+            <strong>נקודות ידניות (${mList.length}):</strong>
+            <ul>
+              ${
+                mList.length
+                  ? mList.map((m) => `<li>${Number(m.delta) >= 0 ? "+" + m.delta : m.delta} — ${escapeHtml(m.reason || "")}</li>`).join("")
+                  : `<li class="muted">אין</li>`
+              }
+            </ul>
+          </div>
+          <div>
+            <strong>פרסים שמומשו (${pList.length}):</strong>
+            <ul>
+              ${
+                pList.length
+                  ? pList.map((p) => `<li>${escapeHtml(p.prizeName)} (${p.delivered ? "נמסר" : "ממתין"})</li>`).join("")
+                  : `<li class="muted">אין רכישות</li>`
+              }
+            </ul>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderTeacherStudentsManager() {
+      const box = document.getElementById("teacherStudentsList");
+      if (!state.students.length) {
+        box.innerHTML = `<div class="muted">אין תלמידות ברשימה.</div>`;
+        return;
+      }
+      box.innerHTML = state.students
+        .map(
+          (s) => `
+          <div class="task-item">
+            <div>
+              <strong>${escapeHtml(s.name)}</strong>
+              <span class="muted"> — סיסמה: <code>${escapeHtml(String(s.pin))}</code></span>
+            </div>
+            <button class="btn-danger btn-sm" onclick="deleteStudent('${escapeAttr(s.id)}')">מחיקה</button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    window.addOrUpdateStudent = async function (e) {
+      e.preventDefault();
+      const name = document.getElementById("newStudentName").value.trim();
+      const pin = document.getElementById("newStudentPin").value.trim();
+      if (!name || !pin) return;
+
+      const existing = state.students.find((s) => s.name === name);
+      if (existing) {
+        existing.pin = pin;
+      } else {
+        state.students.push({
+          id: "stu_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+          name,
+          pin
+        });
+      }
+
+      document.getElementById("newStudentName").value = "";
+      document.getElementById("newStudentPin").value = "";
+      await persistState();
+      renderTeacherDashboard();
+    };
+
+    window.deleteStudent = async function (studentId) {
+      if (!confirm("למחוק את התלמידה ואת נתוניה?")) return;
+      state.students = state.students.filter((s) => s.id !== studentId);
+      delete state.reports[studentId];
+      delete state.weeklyReports[studentId];
+      delete state.purchases[studentId];
+      delete state.manualPoints[studentId];
+      delete state.quizAttempts[studentId];
+      if (selectedTeacherStudentId === studentId) closeStudentDetail();
+      await persistState();
+      renderTeacherDashboard();
+    };
+
+    function renderTeacherTasksManager() {
+      const box = document.getElementById("teacherTasksList");
+      const labels = { daily: "יומית", weekly: "שבועית", bonus: "בונוס מיוחדת" };
+      box.innerHTML = state.tasks
+        .map(
+          (t) => `
+          <div class="task-item">
+            <div>
+              <strong>${escapeHtml(t.title)}</strong>
+              <span class="pts-chip" style="margin-right:8px;">${labels[t.type] || t.type}</span>
+              <span class="pts-chip">${Number(t.points)} נק׳</span>
+            </div>
+            <div class="row-actions">
+              <button class="btn-soft btn-sm" onclick="editTaskPoints('${escapeAttr(t.id)}')">✏️ שינוי ניקוד</button>
+              <button class="btn-danger btn-sm" onclick="deleteTaskItem('${escapeAttr(t.id)}')">מחיקה</button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    window.editTaskPoints = async function (taskId) {
+      const task = state.tasks.find((t) => t.id === taskId);
+      if (!task) return;
+      const val = prompt(`הזיני ניקוד חדש למשימה "${task.title}":`, String(task.points));
+      if (val === null) return;
+      const num = Number(val);
+      if (!Number.isFinite(num) || num <= 0) {
+        alert("יש להזין מספר חיובי תקין.");
+        return;
+      }
+      task.points = num;
+      await persistState();
+      renderTeacherDashboard();
+    };
+
+    window.addTaskItem = async function (e) {
+      e.preventDefault();
+      const title = document.getElementById("newTaskTitle").value.trim();
+      const type = document.getElementById("newTaskType").value;
+      const points = Number(document.getElementById("newTaskPoints").value || 0);
+      if (!title || points <= 0) return;
+
+      state.tasks.push({
+        id: "t_" + Date.now(),
+        title,
+        type,
+        points
+      });
+      document.getElementById("newTaskTitle").value = "";
+      await persistState();
+      renderTeacherDashboard();
+    };
+
+    window.deleteTaskItem = async function (taskId) {
+      state.tasks = state.tasks.filter((t) => t.id !== taskId);
+      await persistState();
+      renderTeacherDashboard();
+    };
+
+    // --- בניית וניהול חידונים ---
+    function renderQuizBuilderIfEmpty() {
+      const wrap = document.getElementById("quizBuilderQuestions");
+      if (wrap && wrap.children.length === 0) {
+        addBuilderQuestionRow();
+      }
+    }
+
+    window.addBuilderQuestionRow = function () {
+      const wrap = document.getElementById("quizBuilderQuestions");
+      const idx = wrap.children.length + 1;
+      const div = document.createElement("div");
+      div.className = "question-box";
+      div.innerHTML = `
+        <div style="font-weight:800; margin-bottom:6px;">שאלה ${idx}</div>
+        <input type="text" class="qb-prompt" placeholder="ניסוח השאלה..." required style="margin-bottom:8px;" />
+        <div class="grid-2">
+          <input type="text" class="qb-opt0" placeholder="אפשרות 1" required />
+          <input type="text" class="qb-opt1" placeholder="אפשרות 2" required />
+          <input type="text" class="qb-opt2" placeholder="אפשרות 3 (אופציונלי)" />
+          <select class="qb-correct">
+            <option value="0">תשובה נכונה: אפשרות 1</option>
+            <option value="1">תשובה נכונה: אפשרות 2</option>
+            <option value="2">תשובה נכונה: אפשרות 3</option>
+          </select>
+        </div>
+      `;
+      wrap.appendChild(div);
+    };
+
+    window.createQuiz = async function (e) {
+      e.preventDefault();
+      const title = document.getElementById("newQuizTitle").value.trim();
+      const pointsPerQuestion = Number(document.getElementById("newQuizPointsPerQ").value || 5);
+      const mode = document.getElementById("newQuizAllowRetry").value;
+
+      const blocks = Array.from(document.querySelectorAll("#quizBuilderQuestions .question-box"));
+      const questions = [];
+
+      for (const b of blocks) {
+        const prompt = b.querySelector(".qb-prompt").value.trim();
+        const o0 = b.querySelector(".qb-opt0").value.trim();
+        const o1 = b.querySelector(".qb-opt1").value.trim();
+        const o2 = b.querySelector(".qb-opt2").value.trim();
+        const correctIndex = Number(b.querySelector(".qb-correct").value);
+        const options = [o0, o1];
+        if (o2) options.push(o2);
+        if (prompt && options.length >= 2) {
+          questions.push({
+            prompt,
+            options,
+            correctIndex: Math.min(correctIndex, options.length - 1)
+          });
+        }
+      }
+
+      if (!title || !questions.length) {
+        alert("יש למלא שם חידון ולפחות שאלה אחת.");
+        return;
+      }
+
+      state.quizzes.unshift({
+        id: "qz_" + Date.now(),
+        title,
+        pointsPerQuestion,
+        mode,
+        questions
+      });
+
+      document.getElementById("newQuizTitle").value = "";
+      document.getElementById("quizBuilderQuestions").innerHTML = "";
+      addBuilderQuestionRow();
+      await persistState();
+      renderTeacherDashboard();
+    };
+
+    function renderTeacherQuizzesList() {
+      const box = document.getElementById("teacherQuizzesList");
+      if (!state.quizzes.length) {
+        box.innerHTML = `<div class="muted">אין חידונים במערכת עדיין.</div>`;
+        return;
+      }
+      box.innerHTML = state.quizzes
+        .map(
+          (q) => `
+          <div class="task-item">
+            <div>
+              <strong>${escapeHtml(q.title)}</strong>
+              <span class="pts-chip" style="margin-right:8px;">${(q.questions || []).length} שאלות</span>
+              <span class="pts-chip">${Number(q.pointsPerQuestion || 5)} נק׳ לשאלה</span>
+            </div>
+            <button class="btn-danger btn-sm" onclick="deleteQuiz('${escapeAttr(q.id)}')">מחיקה</button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    window.deleteQuiz = async function (quizId) {
+      state.quizzes = state.quizzes.filter((q) => q.id !== quizId);
+      await persistState();
+      renderTeacherDashboard();
+    };
+
+    function renderTeacherPrizesManager() {
+      const box = document.getElementById("teacherPrizesList");
+      box.innerHTML = state.prizes
+        .map(
+          (p) => `
+          <div class="task-item">
+            <div>
+              <strong>${escapeHtml(p.name)}</strong>
+              <span class="pts-chip" style="margin-right:8px;">${Number(p.cost)} נק׳</span>
+              ${p.desc ? `<span class="muted"> — ${escapeHtml(p.desc)}</span>` : ""}
+            </div>
+            <button class="btn-danger btn-sm" onclick="deletePrizeItem('${escapeAttr(p.id)}')">מחיקה</button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    window.addPrizeItem = async function (e) {
+      e.preventDefault();
+      const name = document.getElementById("newPrizeName").value.trim();
+      const cost = Number(document.getElementById("newPrizeCost").value || 0);
+      const desc = document.getElementById("newPrizeDesc").value.trim();
+      if (!name || cost <= 0) return;
+
+      state.prizes.push({
+        id: "p_" + Date.now(),
+        name,
+        cost,
+        desc
+      });
+      document.getElementById("newPrizeName").value = "";
+      document.getElementById("newPrizeDesc").value = "";
+      await persistState();
+      renderTeacherDashboard();
+    };
+
+    window.deletePrizeItem = async function (prizeId) {
+      state.prizes = state.prizes.filter((p) => p.id !== prizeId);
+      await persistState();
+      renderTeacherDashboard();
+    };
+
+    // --- ניהול בונוסים, תמונות ו-PDF ---
+    window.toggleBonusFileInputs = function () {
+      const type = document.getElementById("bonusItemType").value;
+      const wrap = document.getElementById("bonusFileUploadWrap");
+      wrap.classList.toggle("hidden", type === "note" || type === "video");
+    };
+
+    function renderTeacherBonusManager() {
+      toggleBonusFileInputs();
+      const btn = document.getElementById("toggleBonusTabBtn");
+      btn.textContent = state.settings.showBonusTab
+        ? "הסתר לשונית מהתלמידות (כעת מוצגת)"
+        : "הצג לשונית לתלמידות (כעת מוסתרת)";
+
+      const box = document.getElementById("teacherBonusItemsList");
+      if (!state.bonusItems.length) {
+        box.innerHTML = `<div class="muted">אין פריטים בלשונית הבונוסים.</div>`;
+        return;
+      }
+      box.innerHTML = state.bonusItems
+        .map(
+          (item) => `
+          <div class="task-item">
+            <div>
+              <strong>${escapeHtml(item.title)}</strong>
+              <span class="muted"> (${escapeHtml(item.type)}${item.fileName ? " • " + escapeHtml(item.fileName) : ""})</span>
+            </div>
+            <button class="btn-danger btn-sm" onclick="deleteBonusItem('${escapeAttr(item.id)}')">מחיקה</button>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    window.toggleBonusTabVisibility = async function () {
+      state.settings.showBonusTab = !Boolean(state.settings.showBonusTab);
+      await persistState();
+      renderTeacherDashboard();
+    };
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    window.addBonusMediaItem = async function (e) {
+      e.preventDefault();
+      const type = document.getElementById("bonusItemType").value;
+      const title = document.getElementById("bonusItemTitle").value.trim();
+      const url = document.getElementById("bonusItemUrl").value.trim();
+      const text = document.getElementById("bonusItemText").value.trim();
+      const fileInput = document.getElementById("bonusItemFile");
+      const msg = document.getElementById("bonusUploadMsg");
+
+      if (!title) return;
+
+      let dataUrl = "";
+      let fileName = "";
+      if (fileInput && fileInput.files && fileInput.files[0]) {
+        const f = fileInput.files[0];
+        fileName = f.name;
+        if (f.size > 750000) {
+          msg.innerHTML = `<div class="alert err">הקובץ גדול מ-750KB — מומלץ להעלות קישור או קובץ PDF/תמונה קטן יותר.</div>`;
+          return;
+        }
+        dataUrl = await readFileAsDataUrl(f);
+      }
+
+      state.bonusItems.unshift({
+        id: "b_" + Date.now(),
+        type,
+        title,
+        url,
+        dataUrl,
+        fileName,
+        text
+      });
+
+      document.getElementById("bonusItemTitle").value = "";
+      document.getElementById("bonusItemUrl").value = "";
+      document.getElementById("bonusItemText").value = "";
+      if (fileInput) fileInput.value = "";
+      msg.innerHTML = `<div class="alert ok">הפריט נוסף ללשונית הבונוסים!</div>`;
+      await persistState();
+      renderTeacherDashboard();
+    };
+
+    window.deleteBonusItem = async function (itemId) {
+      state.bonusItems = state.bonusItems.filter((i) => i.id !== itemId);
+      await persistState();
+      renderTeacherDashboard();
+    };
+
+    function fillSettingsForm() {
+      document.getElementById("cfgCampaignTitle").value = state.settings.title || "";
+      document.getElementById("cfgTeacherPin").value = state.settings.teacherPin || "1234";
+      document.getElementById("cfgAnnouncement").value = state.settings.announcement || "";
+    }
+
+    window.saveCampaignSettings = async function (e) {
+      e.preventDefault();
+      state.settings.title = document.getElementById("cfgCampaignTitle").value.trim() || "מבצע כיתתי — כיתה ח׳";
+      state.settings.teacherPin = document.getElementById("cfgTeacherPin").value.trim() || "1234";
+      state.settings.announcement = document.getElementById("cfgAnnouncement").value.trim();
+      await persistState();
+      document.getElementById("settingsMsg").innerHTML = `<div class="alert ok">ההגדרות נשמרו בהצלחה.</div>`;
+      renderAll();
+    };
+
+    window.exportClassCsv = function () {
+      const ranked = getRankedStudents();
+      const lines = ["דירוג,שם תלמידה,יתרה למימוש,סה״כ נקודות במבצע,פרסים ממתינים"];
+      ranked.forEach((s, idx) => {
+        const pendingCount = (state.purchases[s.id] || []).filter((p) => !p.delivered).length;
+        lines.push(`${idx + 1},"${s.name.replace(/"/g, '""')}",${s.redeemablePoints},${s.totalPoints},${pendingCount}`);
+      });
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "mivtza-chet-report.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    };
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function escapeAttr(str) {
+      return escapeHtml(str).replace(/'/g, "&#39;");
+    }
+
+    if (new URLSearchParams(window.location.search).has("teacher")) {
+      setTimeout(() => openTeacherModal(), 250);
+    }
+
+    startRealtimeListener();
+  </script>
+</body>
+</html>
